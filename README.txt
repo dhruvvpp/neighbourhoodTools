@@ -1,4 +1,5 @@
-TOOLX — Supabase hackathon integration
+TOOLX — Supabase 
+
 
 FILES
 - index.html: loads active listings from Supabase, filters/searches them, and submits new listings.
