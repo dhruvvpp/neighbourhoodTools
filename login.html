@@ -1,0 +1,187 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Log in | TOOLX</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--ink:#302116;--muted:#75614B;--bronze:#C98735;--deep:#302116;--sand:#E9D8B5;--cream:#F0E3C8;--line:#CDB78F}
+*{box-sizing:border-box}body{margin:0;background:var(--sand);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;line-height:1.55}
+a{color:inherit}button,input,select{font:inherit}
+.site-nav{height:72px;margin:12px 18px 0;padding:0 26px;border:1px solid #A96D2C;border-radius:17px;background:#C98735;display:flex;align-items:center;justify-content:space-between;box-shadow:0 7px 22px #30211618}
+.brand{font:800 24px "Manrope",sans-serif;letter-spacing:-1px;text-decoration:none}.brand span{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;background:#302116;color:#E9D8B5;border-radius:10px}
+.nav-links{display:flex;align-items:center;gap:22px}.nav-links a{text-decoration:none;font-weight:600;font-size:14px}.nav-links a:hover{opacity:.72}
+.page-shell{width:min(1100px,calc(100% - 36px));margin:54px auto 80px}
+.eyebrow{font:800 11px "Manrope",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8B5A27}
+.auth-card{width:min(470px,100%);margin:0 auto;background:#F0E3C8;border:1px solid var(--line);border-radius:22px;padding:38px;box-shadow:0 22px 55px #30211616}
+.auth-card h1{font:800 34px/1.12 "Manrope",sans-serif;letter-spacing:-.04em;margin:10px 0}
+.intro{color:var(--muted);margin:0 0 26px}
+.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:13px;font-weight:700}.field input{width:100%;border:1px solid #CDB78F;border-radius:10px;padding:13px 14px;background:#FBF5E8;color:var(--ink);outline:none}.field input:focus{border-color:#A96D2C;box-shadow:0 0 0 3px #C9873528}
+.primary{width:100%;border:0;border-radius:10px;padding:14px 18px;background:#302116;color:#F0E3C8;font-weight:800;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}.primary:hover{background:#5B3A20;transform:translateY(-2px);box-shadow:0 8px 18px #30211622}
+.auth-foot{text-align:center;color:var(--muted);font-size:13px;margin:20px 0 0}.auth-foot a{font-weight:800;color:#8B5A27}
+.notice{display:none;margin-top:14px;padding:11px 13px;background:#E7D2A9;border-radius:9px;font-size:13px;color:#49331D}
+.detail-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:start}
+.product-visual{min-height:440px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#F0E3C8,#D7BE91);display:grid;place-items:center;font-size:clamp(100px,17vw,180px);box-shadow:0 18px 45px #30211612}
+.detail-panel{background:#F0E3C8;border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:0 18px 45px #30211612}
+.detail-panel h1{font:800 clamp(30px,4vw,42px)/1.1 "Manrope",sans-serif;letter-spacing:-.04em;margin:9px 0}
+.meta{color:var(--muted);font-size:14px}.price-line{font:800 28px "Manrope",sans-serif;margin:22px 0}.price-line small{font:500 13px "DM Sans",sans-serif;color:var(--muted)}
+.status{display:inline-flex;padding:6px 11px;border-radius:99px;background:#D8E1C7;color:#35502B;font-size:12px;font-weight:800}.status.booked{background:#E8C8B7;color:#783B2A}
+.detail-block{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}.detail-block h2{font:750 15px "Manrope",sans-serif;margin:0 0 8px}.detail-block p{color:var(--muted);font-size:14px;margin:0}
+.detail-actions{display:flex;gap:10px;margin-top:24px}.detail-actions .primary{flex:1}.secondary{border:1px solid #A96D2C;background:transparent;color:var(--ink);border-radius:10px;padding:13px 17px;font-weight:700;text-decoration:none}
+.spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.spec{background:#E8D7B6;border-radius:10px;padding:12px}.spec small{display:block;color:var(--muted);font-size:11px}.spec strong{font-size:13px}
+@media(max-width:720px){.site-nav{margin:8px;height:64px;padding:0 15px}.nav-links{gap:12px}.nav-links a{font-size:12px}.page-shell{margin:30px auto 55px}.auth-card{padding:27px 22px}.detail-layout{grid-template-columns:1fr;gap:18px}.product-visual{min-height:280px}.detail-panel{padding:24px}.detail-actions{flex-direction:column}}
+
+
+/* Black startup / reload transition */
+.toolx-intro{position:fixed;inset:0;z-index:99999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:1;visibility:visible;transition:opacity 1s ease,visibility 1s ease}
+.toolx-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.intro-brand{display:flex;align-items:center;gap:12px;color:#FFD978;font-size:clamp(30px,5vw,48px);font-weight:950;letter-spacing:2px}
+.intro-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#FF8A00;color:#241405;font-size:28px}
+.intro-line{width:112px;height:3px;border-radius:99px;background:#392516;overflow:hidden}
+.intro-line span{display:block;width:0;height:100%;background:linear-gradient(90deg,#FFD84D,#FF8A00);border-radius:99px;animation:introProgress 1.4s cubic-bezier(.2,.75,.25,1) forwards}
+@keyframes introProgress{from{width:0}to{width:100%}}100%{transform:translateX(280%)}}
+@media(prefers-reduced-motion:reduce){.toolx-intro{transition:none}.intro-line span{animation:none;width:100%}}
+
+
+/* TOOLX refined visual system */
+h1,h2,h3,h4,.brand,.nav-cats,.nav-right,.kicker,.tool-name,.price{
+  font-family:"Manrope","DM Sans",ui-sans-serif,system-ui,sans-serif;
+}
+h1,h2,h3{letter-spacing:-.035em}
+body{line-height:1.55}
+.topbar{background:rgba(201,135,53,.97);border-color:#A96D2C;box-shadow:0 7px 22px rgba(48,33,22,.13)}
+.topbar:hover{background:rgba(210,151,77,.99);box-shadow:0 12px 28px rgba(48,33,22,.18)}
+.brand-mark{background:#302116;color:#E9D8B5}
+.signup,.search-button,.primary-button{background:#302116!important;color:#F0E3C8!important;border-color:#302116!important}
+.signup:hover,.search-button:hover,.primary-button:hover{background:#5B3A20!important}
+.section-heading{scroll-margin-top:112px}
+#listings{scroll-margin-top:112px}
+.kicker{letter-spacing:.16em;font-weight:800;color:#8B5A27}
+
+
+/* Calm, deliberate top-level category navigation motion */
+.nav-category{
+  position:relative;
+  transition:
+    color .42s cubic-bezier(.22,.61,.36,1),
+    background-color .42s cubic-bezier(.22,.61,.36,1),
+    transform .48s cubic-bezier(.22,.61,.36,1),
+    box-shadow .48s cubic-bezier(.22,.61,.36,1);
+  will-change:transform;
+}
+.nav-category::after{
+  content:"";
+  position:absolute;
+  left:12px;
+  right:12px;
+  bottom:5px;
+  height:1.5px;
+  border-radius:2px;
+  background:currentColor;
+  opacity:.55;
+  transform:scaleX(0);
+  transform-origin:center;
+  transition:transform .48s cubic-bezier(.22,.61,.36,1),opacity .48s ease;
+}
+.nav-category:hover,
+.nav-category:focus-visible{
+  background:rgba(240,227,200,.42);
+  color:#302116;
+  transform:translateY(-1px);
+  box-shadow:0 4px 12px rgba(48,33,22,.08);
+}
+.nav-category:hover::after,
+.nav-category:focus-visible::after{
+  transform:scaleX(1);
+  opacity:.7;
+}
+.nav-category span{
+  display:inline-block;
+  transition:transform .48s cubic-bezier(.22,.61,.36,1);
+}
+.nav-category:hover span,
+.nav-category:focus-visible span{
+  transform:translateY(1px);
+}
+@media(prefers-reduced-motion:reduce){
+  .nav-category,.nav-category::after,.nav-category span{transition:none;transform:none}
+}
+
+
+/* Keep every top-level category reachable and fully visible while navigating */
+.topbar{min-width:0}
+.nav-cats{flex:1 1 0%;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;gap:10px;padding:4px 3px}
+.nav-cats::-webkit-scrollbar{display:none}
+.nav-category{flex:0 0 auto;white-space:nowrap}
+.nav-right{flex:0 0 auto;gap:11px}
+@media(max-width:1180px){.topbar{gap:14px}.nav-right{gap:8px}.nav-right a{font-size:12px}.nav-category{font-size:11px;padding:10px 7px}}
+@media(max-width:900px){.topbar{gap:9px}.nav-right a:not(.signup):not(.lend-link){display:none}.nav-category{font-size:10.5px;padding:9px 6px}}
+
+
+</style></head><body>
+
+
+<div class="toolx-intro" id="toolxIntro" aria-label="Loading TOOLX">
+  <div class="intro-brand"><span class="intro-mark">⚒</span><span>TOOLX</span></div>
+  <div class="intro-line"><span></span></div>
+</div>
+<header class="site-nav"><a class="brand" href="index.html"><span>⚒</span>TOOLX</a><nav class="nav-links"><a href="index.html#listings">Browse tools</a><a href="login.html">Log in</a><a href="signup.html">Sign up</a></nav></header>
+<main class="page-shell"><section class="auth-card"><div class="eyebrow">WELCOME BACK</div><h1>Log in to TOOLX</h1><p class="intro">Access your rentals and manage your neighbourhood tool sharing.</p>
+<form id="authForm"><div class="field"><label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" required></div><div class="field"><label for="password">Password</label><input id="password" type="password" placeholder="Enter your password" required></div><button class="primary" type="submit">Log in</button><div class="notice" id="notice">This is a frontend preview. Login is not connected to a server and no information is stored.</div></form>
+<p class="auth-foot">New to TOOLX? <a href="signup.html">Create an account</a></p></section></main>
+
+<script type="module">
+import { supabase, requireConfiguredSupabase } from './supabase-client.js';
+const form = document.getElementById('authForm');
+const notice = document.getElementById('notice');
+function show(message, isError=false) {
+  notice.textContent = message;
+  notice.style.display = 'block';
+  notice.style.background = isError ? '#F2C9B9' : '#E7D2A9';
+}
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = 'Please wait…';
+  try {
+    requireConfiguredSupabase();
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    window.location.href = 'index.html';
+
+  } catch (error) {
+    show(error.message || 'Something went wrong. Please try again.', true);
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Log in';
+  }
+});
+</script><script>
+// Fill the loading bar completely, then fade the black intro over 1 second.
+(function(){
+  const intro=document.getElementById("toolxIntro");
+  const bar=intro && intro.querySelector(".intro-line span");
+  if(!intro || !bar) return;
+
+  let hasFaded=false;
+  function fadeIntoHomepage(){
+    if(hasFaded) return;
+    hasFaded=true;
+    intro.classList.add("is-leaving");
+    setTimeout(()=>intro.remove(),1000);
+  }
+
+  function beginBar(){
+    // The bar starts only after the page's load event; the black screen stays visible throughout.
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      bar.style.animation="none";
+      bar.style.width="100%";
+      setTimeout(fadeIntoHomepage,250);
+      return;
+    }
+    bar.addEventListener("animationend",fadeIntoHomepage,{once:true});
+  }
+
+  if(document.readyState==="complete") beginBar();
+  else window.addEventListener("load",beginBar,{once:true});
+})();
+</script>
+</body></html>

@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tool details | TOOLX</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--ink:#302116;--muted:#75614B;--bronze:#C98735;--deep:#302116;--sand:#E9D8B5;--cream:#F0E3C8;--line:#CDB78F}
+*{box-sizing:border-box}body{margin:0;background:var(--sand);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;line-height:1.55}
+a{color:inherit}button,input,select{font:inherit}
+.site-nav{height:72px;margin:12px 18px 0;padding:0 26px;border:1px solid #A96D2C;border-radius:17px;background:#C98735;display:flex;align-items:center;justify-content:space-between;box-shadow:0 7px 22px #30211618}
+.brand{font:800 24px "Manrope",sans-serif;letter-spacing:-1px;text-decoration:none}.brand span{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;background:#302116;color:#E9D8B5;border-radius:10px}
+.nav-links{display:flex;align-items:center;gap:22px}.nav-links a{text-decoration:none;font-weight:600;font-size:14px}.nav-links a:hover{opacity:.72}
+.page-shell{width:min(1100px,calc(100% - 36px));margin:54px auto 80px}
+.eyebrow{font:800 11px "Manrope",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8B5A27}
+.auth-card{width:min(470px,100%);margin:0 auto;background:#F0E3C8;border:1px solid var(--line);border-radius:22px;padding:38px;box-shadow:0 22px 55px #30211616}
+.auth-card h1{font:800 34px/1.12 "Manrope",sans-serif;letter-spacing:-.04em;margin:10px 0}
+.intro{color:var(--muted);margin:0 0 26px}
+.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:13px;font-weight:700}.field input{width:100%;border:1px solid #CDB78F;border-radius:10px;padding:13px 14px;background:#FBF5E8;color:var(--ink);outline:none}.field input:focus{border-color:#A96D2C;box-shadow:0 0 0 3px #C9873528}
+.primary{width:100%;border:0;border-radius:10px;padding:14px 18px;background:#302116;color:#F0E3C8;font-weight:800;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}.primary:hover{background:#5B3A20;transform:translateY(-2px);box-shadow:0 8px 18px #30211622}
+.auth-foot{text-align:center;color:var(--muted);font-size:13px;margin:20px 0 0}.auth-foot a{font-weight:800;color:#8B5A27}
+.notice{display:none;margin-top:14px;padding:11px 13px;background:#E7D2A9;border-radius:9px;font-size:13px;color:#49331D}
+.detail-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:start}
+.product-visual{min-height:440px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#F0E3C8,#D7BE91);display:grid;place-items:center;font-size:clamp(100px,17vw,180px);box-shadow:0 18px 45px #30211612}
+.detail-panel{background:#F0E3C8;border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:0 18px 45px #30211612}
+.detail-panel h1{font:800 clamp(30px,4vw,42px)/1.1 "Manrope",sans-serif;letter-spacing:-.04em;margin:9px 0}
+.meta{color:var(--muted);font-size:14px}.price-line{font:800 28px "Manrope",sans-serif;margin:22px 0}.price-line small{font:500 13px "DM Sans",sans-serif;color:var(--muted)}
+.status{display:inline-flex;padding:6px 11px;border-radius:99px;background:#D8E1C7;color:#35502B;font-size:12px;font-weight:800}.status.booked{background:#E8C8B7;color:#783B2A}
+.detail-block{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}.detail-block h2{font:750 15px "Manrope",sans-serif;margin:0 0 8px}.detail-block p{color:var(--muted);font-size:14px;margin:0}
+.detail-actions{display:flex;gap:10px;margin-top:24px}.detail-actions .primary{flex:1}.secondary{border:1px solid #A96D2C;background:transparent;color:var(--ink);border-radius:10px;padding:13px 17px;font-weight:700;text-decoration:none}
+.spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.spec{background:#E8D7B6;border-radius:10px;padding:12px}.spec small{display:block;color:var(--muted);font-size:11px}.spec strong{font-size:13px}
+@media(max-width:720px){.site-nav{margin:8px;height:64px;padding:0 15px}.nav-links{gap:12px}.nav-links a{font-size:12px}.page-shell{margin:30px auto 55px}.auth-card{padding:27px 22px}.detail-layout{grid-template-columns:1fr;gap:18px}.product-visual{min-height:280px}.detail-panel{padding:24px}.detail-actions{flex-direction:column}}
+
+.visual-column{min-width:0}
+.image-caption{display:flex;justify-content:space-between;gap:12px;margin:10px 4px 0;font:800 10px "Manrope",sans-serif;letter-spacing:.1em;color:#8B5A27}
+.image-caption span{font:500 11px "DM Sans",sans-serif;letter-spacing:0;color:var(--muted)}
+.spec-section{margin-top:30px;padding:26px 28px;background:#F0E3C8;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 32px #3021160c}
+.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}
+.section-heading h2{font:800 23px "Manrope",sans-serif;letter-spacing:-.035em;margin:5px 0 0}
+.wide-spec-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.owner-section .wide-spec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.spec{min-height:70px;display:flex;flex-direction:column;justify-content:center}
+.spec strong{overflow-wrap:anywhere}
+.detail-disclaimer{max-width:850px;margin:18px auto 0;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:720px){.spec-section{padding:21px 17px}.wide-spec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.owner-section .wide-spec-grid{grid-template-columns:1fr}.image-caption{flex-direction:column;gap:3px}}
+
+</style></head><body><header class="site-nav"><a class="brand" href="index.html"><span>⚒</span>TOOLX</a><nav class="nav-links"><a href="index.html#listings">Browse tools</a><a href="login.html">Log in</a><a href="signup.html">Sign up</a></nav></header>
+<main class="page-shell">
+  <div class="eyebrow">TOOLX RENTAL LISTING</div>
+  <div class="detail-layout" style="margin-top:14px">
+    <div class="visual-column">
+      <div class="product-visual" id="toolIcon" aria-label="Tool image placeholder">🔧</div>
+      <div class="image-caption">ITEM IMAGE <span>Listing photo supplied by owner</span></div>
+    </div>
+    <section class="detail-panel">
+      <div class="eyebrow" id="toolCategory">CATEGORY</div>
+      <h1 id="toolName">Tool name</h1>
+      <div class="meta" id="toolBrand">Brand</div>
+      <div class="price-line" id="toolPrice">₹0 <small>/ day</small></div>
+      <span class="status" id="toolStatus">Available</span>
+      <div class="detail-block"><h2>Description</h2><p id="toolDescription"></p></div>
+      <div class="detail-block"><h2>Item specifications</h2>
+        <div class="spec-grid">
+          <div class="spec"><small>Category</small><strong id="toolCategorySpec">—</strong></div>
+          <div class="spec"><small>Subcategory</small><strong id="toolSubcategory">—</strong></div>
+          <div class="spec"><small>Item condition</small><strong id="toolCondition">Not provided</strong></div>
+          <div class="spec"><small>Availability status</small><strong id="toolAvailability">—</strong></div>
+        </div>
+      </div>
+      <div class="detail-actions"><button class="primary" id="rentButton" type="button">Request to rent</button><a class="secondary" href="index.html#listings">Back to listings</a></div>
+    </section>
+  </div>
+
+  <section class="spec-section">
+    <div class="section-heading"><div><div class="eyebrow">RENTAL INFORMATION</div><h2>Availability & borrowing</h2></div></div>
+    <div class="spec-grid wide-spec-grid">
+      <div class="spec"><small>Start date</small><strong id="toolStartDate">Not provided</strong></div>
+      <div class="spec"><small>End date</small><strong id="toolEndDate">Not provided</strong></div>
+      <div class="spec"><small>Maximum borrowing duration</small><strong id="toolMaxDuration">Not provided</strong></div>
+      <div class="spec"><small>Rental rate</small><strong id="toolRate">—</strong></div>
+    </div>
+  </section>
+
+  <section class="spec-section owner-section">
+    <div class="section-heading"><div><div class="eyebrow">COMMUNITY LENDER</div><h2>Owner information</h2></div></div>
+    <div class="spec-grid wide-spec-grid">
+      <div class="spec"><small>Owner name</small><strong id="toolOwner">Not provided</strong></div>
+      <div class="spec"><small>Neighbourhood / location</small><strong id="toolLocation">Not provided</strong></div>
+    </div>
+  </section>
+
+  <p class="detail-disclaimer">Listing information is loaded live from the TOOLX database. Rental requests are sent to the owner for approval.</p>
+</main>
+<script type="module">
+import { supabase, requireConfiguredSupabase } from "./supabase-client.js";
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const listingId=params.get("id");
+function setText(id,value){$(id).textContent=value??"Not provided";}
+async function loadTool(){
+  try{
+    requireConfiguredSupabase();
+    if(!listingId) throw new Error("No listing was selected.");
+    const {data:row,error}=await supabase.from("listings")
+      .select("id,owner_id,title,description,brand,condition,locality,daily_rent,status,max_duration_days,availability_mode,categories(name),subcategories(name),listing_images(storage_path,is_primary)")
+      .eq("id",listingId).single();
+    if(error) throw error;
+    const primary=(row.listing_images||[]).find(x=>x.is_primary)||(row.listing_images||[])[0];
+    if(primary){
+      const url=supabase.storage.from("listing-images").getPublicUrl(primary.storage_path).data.publicUrl;
+      $("toolIcon").innerHTML=`<img src="${url}" alt="${row.title}" style="width:100%;height:100%;object-fit:contain;border-radius:20px">`;
+    }
+    document.title=row.title+" | TOOLX";
+    setText("toolCategory",row.categories?.name);
+    setText("toolName",row.title);
+    setText("toolBrand",row.brand||"Brand not specified");
+    setText("toolPrice",`₹${Number(row.daily_rent).toLocaleString("en-IN")} / day`);
+    setText("toolDescription",row.description);
+    setText("toolCategorySpec",row.categories?.name);
+    setText("toolSubcategory",row.subcategories?.name);
+    setText("toolCondition",(row.condition||"Not provided").replaceAll("_"," "));
+    setText("toolAvailability",row.status==="active"?"Available":"Unavailable");
+    setText("toolMaxDuration",`${row.max_duration_days} days`);
+    setText("toolRate",`₹${row.daily_rent} / day`);
+    setText("toolOwner","TOOLX community member");
+    setText("toolLocation",row.locality);
+    setText("toolStartDate",row.availability_mode==="always"?"Flexible": "See availability with owner");
+    setText("toolEndDate",row.availability_mode==="always"?"Flexible":"See availability with owner");
+    $("toolStatus").textContent=row.status==="active"?"Available":"Unavailable";
+    $("toolStatus").classList.toggle("booked",row.status!=="active");
+    $("rentButton").disabled=row.status!=="active";
+    $("rentButton").style.opacity=row.status==="active"?"1":".5";
+    $("rentButton").addEventListener("click",()=>requestRental(row));
+    $("toolDescription").closest(".detail-block").style.display=row.description?"":"none";
+  }catch(error){
+    console.error(error);
+    setText("toolName","Unable to load this listing");
+    setText("toolDescription",error.message||"Please return to the homepage and try again.");
+    $("rentButton").disabled=true;
+  }
+}
+async function requestRental(row){
+  try{
+    const {data:{user},error:userError}=await supabase.auth.getUser();
+    if(userError||!user){alert("Please log in to request this item.");location.href="login.html";return;}
+    if(user.id===row.owner_id){alert("You cannot request to rent your own listing.");return;}
+    const {error}=await supabase.from("rental_requests").insert({
+      listing_id:row.id,borrower_id:user.id,owner_id:row.owner_id,status:"pending"
+    });
+    if(error) throw error;
+    alert("Rental request sent to the owner!");
+  }catch(error){alert(error.message||"Could not send rental request.");}
+}
+loadTool();
+</script></body></html>
